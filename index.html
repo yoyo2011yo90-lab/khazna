@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0f1f">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="YO AI">
+<meta name="apple-mobile-web-app-title" content="خباثة">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>YO AI</title>
 <style>
@@ -456,6 +456,10 @@
     return crypto.subtle.encrypt({name:"AES-GCM", iv:PROBE_IV}, key, enc.encode("khazna-probe-v1"))
       .then(function(ct){ return b64(new Uint8Array(ct)); });
   }
+  /* بصمة الباسورد: بتفرق بين المساحات حتى لو الباسوردين زي بعض (مش بتعتمد على عدد اللفات) */
+  function pidHex(pw){
+    return sha256Hex("khazna-pid-v1|" + pw);
+  }
 
   var toastTimer = null;
   function toast(msg, sticky){
@@ -612,10 +616,11 @@
     var salt = crypto.getRandomValues(new Uint8Array(16));
     var saltB64 = b64(salt);
     var vault = null;
-    sha256Hex(saltB64 + "|" + pw).then(function(hash){
+    Promise.all([sha256Hex(saltB64 + "|" + pw), pidHex(pw)]).then(function(hp){
+      var hash = hp[0], pid = hp[1];
       return deriveKey(pw, salt, ITER_NEW).then(function(key){
         return makeProbe(key).then(function(probe){
-          vault = {id: uid(), salt: saltB64, hash: hash, iter: ITER_NEW, created: Date.now(), probe: probe, migrated: true};
+          vault = {id: uid(), salt: saltB64, hash: hash, iter: ITER_NEW, created: Date.now(), probe: probe, pid: pid, migrated: true};
           state.meta = {v:2, vaults:[vault]};
           saveMeta();
           state.vault = vault;
@@ -675,6 +680,9 @@
       return deriveKey(pw, unb64(found.salt), found.iter || ITER_LEGACY).then(function(key){
         state.key = key;
         state.vault = found;
+        return pidHex(pw).then(function(pid){
+          if (found.pid !== pid){ found.pid = pid; saveMeta(); }
+        });
       });
     }).then(function(){
       return ensureVaultReady();
@@ -1370,18 +1378,18 @@
 
     Promise.all([
       sha256Hex(saltB64 + "|" + pw),
-      deriveKey(pw, salt, ITER_NEW).then(function(k){ return makeProbe(k); }),
-      ensureProbe(state.vault)
+      pidHex(pw),
+      deriveKey(pw, salt, ITER_NEW).then(function(k){ return makeProbe(k); })
     ]).then(function(res){
-      var hash = res[0], probe = res[1], curProbe = res[2];
-      var taken = state.meta.vaults.some(function(v){ return v.probe && v.probe === probe; });
-      if (taken || (curProbe && curProbe === probe)){
+      var hash = res[0], pid = res[1], probe = res[2];
+      var taken = state.meta.vaults.some(function(v){ return v.pid && v.pid === pid; });
+      if (taken){
         btn.disabled = false;
         btn.textContent = "إنشاء المساحة";
         err.textContent = "الباسورد ده مستخدم بالفعل. اختار باسورد مختلف، وإلا المساحتين هيتفتحوا بنفس الباسورد.";
         return;
       }
-      var nv = {id: uid(), salt: saltB64, hash: hash, iter: ITER_NEW, created: Date.now(), probe: probe, migrated: true};
+      var nv = {id: uid(), salt: saltB64, hash: hash, iter: ITER_NEW, created: Date.now(), probe: probe, pid: pid, migrated: true};
       state.meta.vaults.push(nv);
       shuffle(state.meta.vaults);
       saveMeta();
@@ -1461,7 +1469,7 @@
         vault: {
           id: state.vault.id, salt: state.vault.salt, hash: state.vault.hash,
           iter: state.vault.iter || ITER_LEGACY, created: state.vault.created,
-          probe: state.vault.probe || null
+          probe: state.vault.probe || null, pid: state.vault.pid || null
         },
         items: (res[0] || []).map(recToJSON),
         chunks: (res[1] || []).map(recToJSON)
@@ -1507,7 +1515,7 @@
         var nv = {
           id: uid(), salt: p.vault.salt, hash: p.vault.hash,
           iter: p.vault.iter || ITER_NEW, created: p.vault.created || Date.now(),
-          probe: p.vault.probe || null, migrated: true
+          probe: p.vault.probe || null, pid: p.vault.pid || null, migrated: true
         };
         var jobs = (p.items || []).map(function(o){ return idbPut(ST_ITEMS, recFromJSON(o, nv.id)); })
           .concat((p.chunks || []).map(function(o){ return idbPut(ST_CHUNKS, recFromJSON(o, nv.id)); }));

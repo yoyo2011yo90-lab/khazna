@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0f1f">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="خباثة">
+<meta name="apple-mobile-web-app-title" content="YO AI">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>خباثة</title>
+<title>YO AI</title>
 <style>
   :root{
     --glass: rgba(255,255,255,.075);
@@ -156,6 +156,19 @@
   .spin{width:18px;height:18px;border-radius:50%;border:2px solid rgba(6,32,58,.3);border-top-color:#06203a;
     display:inline-block;vertical-align:-3px;margin-left:8px;animation:sp .7s linear infinite}
   @keyframes sp{to{transform:rotate(360deg)}}
+  .tools{display:flex;gap:8px}
+  .addrow button{font-size:14.5px;padding:13px 6px}
+  .thumb{position:relative}
+  .thumb.vid:after{content:"\25B6";position:absolute;inset:0;display:grid;place-items:center;font-size:15px;
+    color:#eaf4ff;background:rgba(6,12,24,.34);border-radius:13px}
+  .set-block{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:18px;
+    background:rgba(255,255,255,.05);border:1px solid var(--stroke)}
+  .set-block h4{margin:0;font-size:15px;font-weight:700}
+  .set-block .hint{text-align:right;margin:0}
+  .sheet-body .meta-line{font-size:12.5px;color:var(--dim)}
+  #viewer-video{width:100%;border-radius:16px;display:none;background:#000;border:1px solid var(--stroke)}
+  .warnbox{font-size:13px;line-height:1.8;color:#ffd9a8;background:rgba(255,190,110,.1);
+    border:1px solid rgba(255,190,110,.28);border-radius:14px;padding:11px 13px}
 </style>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -177,7 +190,7 @@
             <circle cx="12" cy="15.2" r="1.5" fill="#dff0ff" stroke="none"/><path d="M12 16.6v1.6"/>
           </svg>
         </div>
-        <h1>خباثة</h1>
+        <h1>YO AI</h1>
         <p class="sub">مكان مقفول لباسورد تخبي فيه حاجاتك.<br>حدد باسورد، ومحدش يفتح غيرك.</p>
       </div>
 
@@ -206,7 +219,7 @@
             <circle cx="12" cy="15.2" r="1.5" fill="#dff0ff" stroke="none"/><path d="M12 16.6v1.6"/>
           </svg>
         </div>
-        <h1>خباثة مقفولة</h1>
+        <h1>YO AI</h1>
         <p class="sub">اكتب الباسورد علشان تفتح</p>
       </div>
 
@@ -223,14 +236,21 @@
   <section id="view-vault" class="view">
     <div class="topbar">
       <div>
-        <h2>خباثتك</h2>
+        <h2>خزنتك</h2>
         <div class="count" id="vault-count"></div>
       </div>
-      <button class="iconbtn" id="lock-now" title="قفل">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="4" y="10" width="16" height="10.5" rx="3"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/>
-        </svg>
-      </button>
+      <div class="tools">
+        <button class="iconbtn" id="settings-btn" title="إعدادات">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.5-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4.6a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4z"/>
+          </svg>
+        </button>
+        <button class="iconbtn" id="lock-now" title="قفل">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="10" width="16" height="10.5" rx="3"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/>
+          </svg>
+        </button>
+      </div>
     </div>
 
     <div class="addrow">
@@ -243,6 +263,12 @@
           <rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="10" r="1.6"/><path d="M4 17l5-4.5 4 3 3-2.5 4 4"/>
         </svg>
         صورة
+      </button>
+      <button class="btn-ghost" id="add-video">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="6" width="12.5" height="12" rx="3"/><path d="M15.5 11l5.5-3.2v8.4L15.5 13"/>
+        </svg>
+        فيديو
       </button>
     </div>
 
@@ -257,7 +283,7 @@
       <button class="btn-ghost" id="import-btn">استيراد نسخة</button>
     </div>
   </section>
-  <div class="credit">تطوير: DOSHKA</div>
+  <div class="credit">تطوير: YOYO</div>
 </div>
 
 <!-- محرر -->
@@ -278,6 +304,9 @@
     <div id="editor-img-wrap" style="display:none">
       <img id="editor-img" class="sheet-img" alt="">
     </div>
+    <div id="editor-media-wrap" style="display:none">
+      <div class="meta-line" id="editor-media-note"></div>
+    </div>
     <div class="err" id="editor-err"></div>
     <div class="row">
       <button class="btn-ghost" id="editor-cancel">إلغاء</button>
@@ -297,6 +326,7 @@
     </div>
     <div class="sheet-body" id="viewer-body"></div>
     <img id="viewer-img" class="sheet-img" alt="" style="display:none">
+    <video id="viewer-video" controls playsinline preload="metadata"></video>
     <div class="date" id="viewer-date"></div>
     <div class="row">
       <button class="btn-ghost" id="viewer-edit">تعديل</button>
@@ -305,57 +335,140 @@
   </div>
 </div>
 
+<!-- إعدادات -->
+<div class="sheet" id="settings">
+  <div class="sheet-inner">
+    <div class="sheet-head">
+      <h3>الإعدادات</h3>
+      <button class="iconbtn" id="settings-close" style="width:38px;height:38px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="set-block">
+      <h4>المساحة التانية</h4>
+      <div id="set-spaces" style="display:flex;flex-direction:column;gap:10px"></div>
+    </div>
+    <div class="set-block">
+      <h4>التخزين</h4>
+      <div class="storage" style="padding:0;margin:0">
+        <div class="lbl"><span id="storage-txt2">المساحة المستخدمة</span><span id="storage-pct2"></span></div>
+        <div class="meter"><i id="storage-fill2"></i></div>
+      </div>
+      <p class="hint">الصور والفيديوهات بتتخزن مشفرة على الجهاز في IndexedDB. لو مسحت بيانات المتصفح، كل حاجة تروح — خد نسخة احتياطية من وقت للتاني.</p>
+    </div>
+  </div>
+</div>
+
+<!-- مساحة تانية -->
+<div class="sheet" id="second">
+  <div class="sheet-inner">
+    <div class="sheet-head">
+      <h3>مساحة تانية</h3>
+      <button class="iconbtn" id="second-close" style="width:38px;height:38px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <p class="hint">المساحة دي بتتفتح من نفس شاشة القفل، بباسورد مختلف. الباسورد اللي تكتبه هو اللي يحدد تفتح أنهي مساحة، ومفيش أي زرار أو علامة بتوري إنها موجودة.</p>
+    <label class="f">باسورد المساحة التانية
+      <input id="sv-pw" type="password" inputmode="text" autocomplete="new-password" placeholder="باسورد جديد">
+    </label>
+    <label class="f">تأكيد الباسورد
+      <input id="sv-pw2" type="password" inputmode="text" autocomplete="new-password" placeholder="اكتبه تاني">
+    </label>
+    <div class="err" id="sv-err"></div>
+    <div class="warnbox">مفيش استرجاع للباسورد ده. لو نسيته، كل اللي جوه المساحة التانية بيروح ومش هتعرف توصله تاني.</div>
+    <div class="row">
+      <button class="btn-ghost" id="sv-cancel">إلغاء</button>
+      <button class="btn-primary" id="sv-create">إنشاء المساحة</button>
+    </div>
+  </div>
+</div>
+
 <input type="file" id="file-input" accept="image/*" style="display:none">
+<input type="file" id="video-input" accept="video/*" style="display:none">
 <input type="file" id="backup-input" accept=".json,application/json" style="display:none">
 <div id="toast"></div>
 
-<script>
-(function(){
+<script>(function(){
   "use strict";
-  var LS_META = "khazna.meta.v1";
-  var LS_DATA = "khazna.data.v1";
+
+  /* ================= ثوابت ================= */
+  var LS_META = "khazna.meta.v2";
+  var LS_OLD_META = "khazna.meta.v1";
+  var LS_OLD_DATA = "khazna.data.v1";
+  var DB_NAME = "khazna-db";
+  var DB_VER = 1;
+  var ST_ITEMS = "items";
+  var ST_CHUNKS = "chunks";
   var IDLE_MS = 2 * 60 * 1000;
   var AWAY_MS = 3000;
+  var MAX_VIDEO = 50 * 1024 * 1024;
+  var CHUNK = 1024 * 1024;
+  var ITER_LEGACY = 200000;
+  var ITER_NEW = 310000;
+  var PROBE_IV = new Uint8Array(12);
 
   var enc = new TextEncoder();
+  var dec = new TextDecoder();
+
   var state = {
     meta: null,
+    vault: null,
     key: null,
     items: [],
     idleTimer: null,
     hiddenAt: 0,
     editingId: null,
     pendingImage: null,
-    openItemId: null
+    pendingVideo: null,
+    openItemId: null,
+    openUrl: null,
+    busy: false
   };
 
   function $(id){ return document.getElementById(id); }
-  function b64(buf){ var b = new Uint8Array(buf), s = ""; for (var i=0;i<b.length;i++) s += String.fromCharCode(b[i]); return btoa(s); }
-  function unb64(str){ var bin = atob(str), u = new Uint8Array(bin.length); for (var i=0;i<bin.length;i++) u[i] = bin.charCodeAt(i); return u; }
-
+  function b64(buf){
+    var b = buf instanceof Uint8Array ? buf : new Uint8Array(buf), s = "", i;
+    for (i = 0; i < b.length; i++) s += String.fromCharCode(b[i]);
+    return btoa(s);
+  }
+  function unb64(str){
+    var bin = atob(str), u = new Uint8Array(bin.length), i;
+    for (i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    return u;
+  }
   function sha256Hex(str){
     return crypto.subtle.digest("SHA-256", enc.encode(str)).then(function(buf){
-      var b = new Uint8Array(buf), s = "";
-      for (var i=0;i<b.length;i++) s += ("0"+b[i].toString(16)).slice(-2);
+      var b = new Uint8Array(buf), s = "", i;
+      for (i = 0; i < b.length; i++) s += ("0" + b[i].toString(16)).slice(-2);
       return s;
     });
   }
-  function deriveKey(pw, saltBytes){
+  function deriveKey(pw, saltBytes, iterations){
     return crypto.subtle.importKey("raw", enc.encode(pw), "PBKDF2", false, ["deriveKey"]).then(function(base){
       return crypto.subtle.deriveKey(
-        {name:"PBKDF2", salt:saltBytes, iterations:200000, hash:"SHA-256"},
+        {name:"PBKDF2", salt:saltBytes, iterations:iterations || ITER_LEGACY, hash:"SHA-256"},
         base, {name:"AES-GCM", length:256}, false, ["encrypt","decrypt"]
       );
     });
   }
+  function makeProbe(key){
+    return crypto.subtle.encrypt({name:"AES-GCM", iv:PROBE_IV}, key, enc.encode("khazna-probe-v1"))
+      .then(function(ct){ return b64(new Uint8Array(ct)); });
+  }
 
   var toastTimer = null;
-  function toast(msg){
+  function toast(msg, sticky){
     var t = $("toast");
     t.textContent = msg;
     t.classList.add("show");
     clearTimeout(toastTimer);
+    if (sticky) return;
     toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2200);
+  }
+  function hideToast(){
+    clearTimeout(toastTimer);
+    $("toast").classList.remove("show");
   }
 
   function show(view){
@@ -364,46 +477,124 @@
     });
   }
 
-  /* ---------- تخزين مشفّر ---------- */
-  function saveItems(){
-    if (!state.key) return Promise.resolve(false);
-    var iv = crypto.getRandomValues(new Uint8Array(12));
-    var plain = enc.encode(JSON.stringify(state.items));
-    return crypto.subtle.encrypt({name:"AES-GCM", iv:iv}, state.key, plain).then(function(ct){
-      localStorage.setItem(LS_DATA, JSON.stringify({iv:b64(iv), ct:b64(ct)}));
-      return true;
-    }).catch(function(){
-      toast("مساحة التخزين امتلت، امسح حاجة");
-      return false;
+  /* ================= IndexedDB ================= */
+  var dbp = null;
+  function db(){
+    if (dbp) return dbp;
+    dbp = new Promise(function(res, rej){
+      var r = indexedDB.open(DB_NAME, DB_VER);
+      r.onupgradeneeded = function(){
+        var d = r.result;
+        if (!d.objectStoreNames.contains(ST_ITEMS)){
+          var s = d.createObjectStore(ST_ITEMS, {keyPath:"key"});
+          s.createIndex("vaultId", "vaultId", {unique:false});
+        }
+        if (!d.objectStoreNames.contains(ST_CHUNKS)){
+          var c = d.createObjectStore(ST_CHUNKS, {keyPath:"key"});
+          c.createIndex("vaultId", "vaultId", {unique:false});
+        }
+      };
+      r.onsuccess = function(){ res(r.result); };
+      r.onerror = function(){ rej(r.error || new Error("idb")); };
+    });
+    return dbp;
+  }
+  function pReq(req){
+    return new Promise(function(res, rej){
+      req.onsuccess = function(){ res(req.result); };
+      req.onerror = function(){ rej(req.error); };
     });
   }
-
-  function loadItems(){
-    var raw = localStorage.getItem(LS_DATA);
-    if (!raw){ state.items = []; return Promise.resolve(); }
-    var box;
-    try { box = JSON.parse(raw); } catch(e){ state.items = []; return Promise.resolve(); }
-    if (!box || !box.iv || !box.ct){ state.items = []; return Promise.resolve(); }
-    return crypto.subtle.decrypt({name:"AES-GCM", iv:unb64(box.iv)}, state.key, unb64(box.ct))
-      .then(function(plain){
-        var txt = new TextDecoder().decode(plain);
-        var arr = JSON.parse(txt);
-        state.items = Array.isArray(arr) ? arr : [];
-      })
-      .catch(function(){
-        state.items = [];
-        toast("مش قادر أقرا البيانات");
+  function store(name, mode){
+    return db().then(function(d){ return d.transaction(name, mode).objectStore(name); });
+  }
+  function idbPut(name, rec){ return store(name, "readwrite").then(function(s){ return pReq(s.put(rec)); }); }
+  function idbGet(name, key){ return store(name, "readonly").then(function(s){ return pReq(s.get(key)); }); }
+  function idbDel(name, key){ return store(name, "readwrite").then(function(s){ return pReq(s.delete(key)); }); }
+  function idbAll(name, vaultId){
+    return store(name, "readonly").then(function(s){ return pReq(s.index("vaultId").getAll(vaultId)); });
+  }
+  function idbDelVault(vaultId){
+    return Promise.all([ST_ITEMS, ST_CHUNKS].map(function(n){
+      return store(n, "readonly").then(function(s){
+        return pReq(s.index("vaultId").getAllKeys(vaultId));
+      }).then(function(keys){
+        if (!keys || !keys.length) return true;
+        return store(n, "readwrite").then(function(s){
+          keys.forEach(function(k){ s.delete(k); });
+          return true;
+        });
       });
+    }));
   }
 
-  /* ---------- تهيئة ---------- */
-  function boot(){
+  /* ================= تشفير ================= */
+  function encBytes(bytes){
+    var iv = crypto.getRandomValues(new Uint8Array(12));
+    return crypto.subtle.encrypt({name:"AES-GCM", iv:iv}, state.key, bytes).then(function(ct){
+      return {iv:iv, data:new Uint8Array(ct)};
+    });
+  }
+  function decBytes(iv, data){
+    return crypto.subtle.decrypt({name:"AES-GCM", iv:iv}, state.key, data).then(function(pt){
+      return new Uint8Array(pt);
+    });
+  }
+  function encText(str){ return encBytes(enc.encode(str)); }
+  function decText(iv, data){
+    return decBytes(iv, data).then(function(u){ return dec.decode(u); });
+  }
+  function itemKey(vaultId, id){ return vaultId + "|" + id; }
+  function chunkKey(vaultId, id, i){ return vaultId + "|" + id + "#" + i; }
+
+  /* ================= بيانات المساحات ================= */
+  function loadMeta(){
     var raw = localStorage.getItem(LS_META);
     if (raw){
-      try { state.meta = JSON.parse(raw); } catch(e){ state.meta = null; }
+      try {
+        var m = JSON.parse(raw);
+        if (m && m.vaults && m.vaults.length){ state.meta = m; return; }
+      } catch(e){}
     }
-    if (state.meta && state.meta.hash) { show("lock"); setTimeout(function(){ $("lock-pw").focus(); }, 250); }
-    else { show("setup"); setTimeout(function(){ $("setup-pw").focus(); }, 250); }
+    var old = localStorage.getItem(LS_OLD_META);
+    if (old){
+      try {
+        var om = JSON.parse(old);
+        if (om && om.salt && om.hash){
+          state.meta = {v:2, vaults:[{
+            id:"v1", salt:om.salt, hash:om.hash, iter:ITER_LEGACY,
+            created:om.created || Date.now(), migrated:false
+          }]};
+          saveMeta();
+          return;
+        }
+      } catch(e){}
+    }
+    state.meta = null;
+  }
+  function saveMeta(){
+    try { localStorage.setItem(LS_META, JSON.stringify(state.meta)); } catch(e){}
+  }
+  function shuffle(a){
+    for (var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+  }
+  function uid(){
+    return "i" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  }
+
+  /* ================= تهيئة ================= */
+  function boot(){
+    loadMeta();
+    if (state.meta && state.meta.vaults.length){
+      show("lock");
+      setTimeout(function(){ $("lock-pw").focus(); }, 250);
+    } else {
+      show("setup");
+      setTimeout(function(){ $("setup-pw").focus(); }, 250);
+    }
   }
 
   function setupVault(){
@@ -420,20 +611,26 @@
 
     var salt = crypto.getRandomValues(new Uint8Array(16));
     var saltB64 = b64(salt);
+    var vault = null;
     sha256Hex(saltB64 + "|" + pw).then(function(hash){
-      return deriveKey(pw, salt).then(function(key){
-        var meta = {v:1, salt:saltB64, hash:hash, created:Date.now()};
-        localStorage.setItem(LS_META, JSON.stringify(meta));
-        state.meta = meta;
-        state.key = key;
-        state.items = [];
-        return saveItems();
+      return deriveKey(pw, salt, ITER_NEW).then(function(key){
+        return makeProbe(key).then(function(probe){
+          vault = {id: uid(), salt: saltB64, hash: hash, iter: ITER_NEW, created: Date.now(), probe: probe, migrated: true};
+          state.meta = {v:2, vaults:[vault]};
+          saveMeta();
+          state.vault = vault;
+          state.key = key;
+        });
       });
     }).then(function(){
+      if (navigator.storage && navigator.storage.persist){
+        try { navigator.storage.persist(); } catch(e){}
+      }
       $("setup-pw").value = "";
       $("setup-pw2").value = "";
       btn.disabled = false;
       btn.textContent = "إنشاء الخزنة";
+      state.items = [];
       enterVault();
     }).catch(function(){
       btn.disabled = false;
@@ -449,21 +646,16 @@
     var btn = $("lock-btn");
     err.textContent = "";
     if (!pw){ err.textContent = "اكتب الباسورد"; return; }
+    if (state.busy) return;
+    state.busy = true;
     btn.disabled = true;
     btn.innerHTML = 'بفتح<span class="spin"></span>';
 
-    sha256Hex(state.meta.salt + "|" + pw).then(function(hash){
-      if (hash !== state.meta.hash) throw new Error("bad");
-      return deriveKey(pw, unb64(state.meta.salt)).then(function(key){
-        state.key = key;
-        return loadItems();
-      });
-    }).then(function(){
-      $("lock-pw").value = "";
-      btn.disabled = false;
-      btn.textContent = "فتح";
-      enterVault();
-    }).catch(function(){
+    var vaults = state.meta.vaults.slice();
+    var found = null;
+
+    function fail(){
+      state.busy = false;
       btn.disabled = false;
       btn.textContent = "فتح";
       err.textContent = "باسورد غلط";
@@ -471,8 +663,40 @@
       panel.classList.remove("shake");
       void panel.offsetWidth;
       panel.classList.add("shake");
-      if (navigator.vibrate) { try { navigator.vibrate(60); } catch(e){} }
+      if (navigator.vibrate){ try { navigator.vibrate(60); } catch(e){} }
       $("lock-pw").focus();
+    }
+
+    Promise.all(vaults.map(function(v){
+      return sha256Hex(v.salt + "|" + pw).then(function(h){ return h === v.hash ? v : null; }).catch(function(){ return null; });
+    })).then(function(matches){
+      for (var i = 0; i < matches.length; i++){ if (matches[i]) { found = matches[i]; break; } }
+      if (!found) throw new Error("bad");
+      return deriveKey(pw, unb64(found.salt), found.iter || ITER_LEGACY).then(function(key){
+        state.key = key;
+        state.vault = found;
+      });
+    }).then(function(){
+      return ensureVaultReady();
+    }).then(function(){
+      return loadVault();
+    }).then(function(){
+      $("lock-pw").value = "";
+      btn.disabled = false;
+      btn.textContent = "فتح";
+      state.busy = false;
+      enterVault();
+    }).catch(function(e){
+      state.key = null;
+      state.vault = null;
+      if (e && e.message === "migrate"){
+        state.busy = false;
+        btn.disabled = false;
+        btn.textContent = "فتح";
+        err.textContent = "في بيانات قديمة مش قادر أفتحها. جرب تاني";
+        return;
+      }
+      fail();
     });
   }
 
@@ -485,12 +709,17 @@
   function lockNow(silent){
     if (!state.key) return;
     state.key = null;
+    state.vault = null;
     state.items = [];
     state.openItemId = null;
     state.editingId = null;
     state.pendingImage = null;
+    state.pendingVideo = null;
+    releaseMedia();
     closeSheet("editor");
     closeSheet("viewer");
+    closeSheet("settings");
+    closeSheet("second");
     clearTimeout(state.idleTimer);
     show("lock");
     $("lock-err").textContent = "";
@@ -498,7 +727,6 @@
     if (!silent) toast("الخزنة اتقفلت");
   }
 
-  /* ---------- قفل تلقائي ---------- */
   function resetIdle(){
     clearTimeout(state.idleTimer);
     if (!state.key) return;
@@ -520,12 +748,133 @@
     }
   });
 
-  /* ---------- عرض القايمة ---------- */
+  /* ================= تحميل بيانات المساحة ================= */
+  function loadVault(){
+    var vid = state.vault.id;
+    return idbAll(ST_ITEMS, vid).then(function(recs){
+      var jobs = (recs || []).map(function(r){
+        var it = {
+          id: r.id, type: r.type, title: r.title || "",
+          created: r.created, updated: r.updated || r.created,
+          size: r.size || 0, mime: r.mime || "", dur: r.dur || 0, chunks: r.chunks || 0, thumb: null, body: ""
+        };
+        if (r.type === "note"){
+          return decText(r.iv, r.data).then(function(t){ it.body = t; }).catch(function(){}).then(function(){ return it; });
+        }
+        if (r.thumbIv && r.thumbData){
+          return decBytes(r.thumbIv, r.thumbData).then(function(u){
+            it.thumb = "data:" + (r.thumbMime || "image/jpeg") + ";base64," + b64(u);
+          }).catch(function(){}).then(function(){ return it; });
+        }
+        return Promise.resolve(it);
+      });
+      return Promise.all(jobs);
+    }).then(function(items){
+      items.sort(function(a, b){ return (b.updated || 0) - (a.updated || 0); });
+      state.items = items;
+    });
+  }
+
+  /* ================= نقل البيانات القديمة ================= */
+  function ensureVaultReady(){
+    if (!state.vault || state.vault.migrated) return Promise.resolve();
+    return migrateLegacy();
+  }
+
+  function migrateLegacy(){
+    var raw = null;
+    try { raw = localStorage.getItem(LS_OLD_DATA); } catch(e){}
+    var v = state.vault;
+    function markDone(){ v.migrated = true; saveMeta(); }
+    if (!raw){ markDone(); return Promise.resolve(); }
+    var box;
+    try { box = JSON.parse(raw); } catch(e){ markDone(); return Promise.resolve(); }
+    if (!box || !box.iv || !box.ct){ markDone(); return Promise.resolve(); }
+
+    toast("بنقل بياناتك القديمة...", true);
+    var failed = 0;
+    return crypto.subtle.decrypt({name:"AES-GCM", iv:unb64(box.iv)}, state.key, unb64(box.ct))
+      .then(function(plain){
+        var arr;
+        try { arr = JSON.parse(dec.decode(new Uint8Array(plain))); } catch(e){ arr = []; }
+        if (!Array.isArray(arr)) arr = [];
+        var chain = Promise.resolve();
+        arr.forEach(function(it){
+          chain = chain.then(function(){
+            if (!it) return;
+            var id = it.id || uid();
+            var created = it.created || Date.now();
+            var updated = it.updated || created;
+            if (it.type === "image" && it.img){
+              return dataUrlBytes(it.img).then(function(bytes){
+                return Promise.all([encBytes(bytes), makeThumb(it.img, 320).catch(function(){ return null; })]).then(function(res){
+                  var de = res[0], thumb = res[1];
+                  var tp = thumb ? dataUrlBytes(thumb).then(function(tb){ return encBytes(tb); }) : Promise.resolve(null);
+                  return tp.then(function(te){
+                    return idbPut(ST_ITEMS, {
+                      key: itemKey(v.id, id), vaultId: v.id, id: id, type: "image",
+                      title: it.title || "صورة", created: created, updated: updated,
+                      size: bytes.length, mime: "image/jpeg", iv: de.iv, data: de.data,
+                      thumbIv: te ? te.iv : null, thumbData: te ? te.data : null, thumbMime: "image/jpeg"
+                    });
+                  });
+                });
+              }).catch(function(){ failed++; });
+            }
+            var body = it.body || "";
+            return encText(body).then(function(e){
+              return idbPut(ST_ITEMS, {
+                key: itemKey(v.id, id), vaultId: v.id, id: id, type: "note",
+                title: it.title || "بدون عنوان", created: created, updated: updated,
+                size: enc.encode(body).length, iv: e.iv, data: e.data
+              });
+            }).catch(function(){ failed++; });
+          });
+        });
+        return chain;
+      })
+      .then(function(){
+        if (failed){
+          hideToast();
+          toast("فيه " + failed + " حاجة قديمة مش اتنقلت، البيانات الأصلية لسه موجودة");
+          return;
+        }
+        try { localStorage.removeItem(LS_OLD_DATA); } catch(e){}
+        try { localStorage.removeItem(LS_OLD_META); } catch(e){}
+        markDone();
+        hideToast();
+        toast("اتنقلت بياناتك القديمة كلها");
+      })
+      .catch(function(){
+        hideToast();
+        return Promise.reject(new Error("migrate"));
+      });
+  }
+
+  function dataUrlBytes(dataUrl){
+    return fetch(dataUrl).then(function(r){ return r.arrayBuffer(); }).then(function(b){ return new Uint8Array(b); });
+  }
+
+  /* ================= عرض ================= */
   function fmtDate(ts){
     try {
       return new Date(ts).toLocaleDateString("ar-EG", {day:"numeric", month:"short", year:"numeric"});
     } catch(e){ return ""; }
   }
+  function fmtSize(n){
+    n = n || 0;
+    if (n >= 1024 * 1024 * 1024) return (n / (1024*1024*1024)).toFixed(1) + " ج.ب";
+    if (n >= 1024 * 1024) return (n / (1024*1024)).toFixed(1) + " م.ب";
+    if (n >= 1024) return Math.round(n / 1024) + " ك.ب";
+    return n + " بايت";
+  }
+  function fmtDur(s){
+    s = Math.round(s || 0);
+    var m = Math.floor(s / 60), r = s % 60;
+    return m + ":" + (r < 10 ? "0" : "") + r;
+  }
+
+  var NOTE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#cfe6ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>';
 
   function renderList(){
     var list = $("vault-list");
@@ -536,37 +885,40 @@
     if (!state.items.length){
       var e = document.createElement("div");
       e.className = "card empty";
-      e.innerHTML = '<span class="big">🔒</span>لسه مفيش حاجة هنا.<br>اضغط "ملاحظة" أو "صورة" وابدأ تخبي.';
+      e.innerHTML = '<span class="big">🔒</span>لسه مفيش حاجة هنا.<br>اضغط "ملاحظة" أو "صورة" أو "فيديو" وابدأ تخبي.';
       list.appendChild(e);
       return;
     }
 
-    state.items.slice().sort(function(a,b){ return (b.updated||0) - (a.updated||0); }).forEach(function(it){
+    state.items.forEach(function(it){
       var card = document.createElement("div");
       card.className = "card item";
-      card.setAttribute("role","button");
+      card.setAttribute("role", "button");
       card.tabIndex = 0;
 
       var th = document.createElement("div");
-      th.className = "thumb";
-      if (it.type === "image" && it.img){
+      th.className = "thumb" + (it.type === "video" ? " vid" : "");
+      if (it.thumb){
         var im = document.createElement("img");
-        im.src = it.img;
+        im.src = it.thumb;
         im.alt = "";
         th.appendChild(im);
       } else {
-        th.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#cfe6ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>';
+        th.innerHTML = NOTE_SVG;
       }
 
       var meta = document.createElement("div");
       meta.className = "meta";
       var t = document.createElement("div");
       t.className = "t";
-      t.textContent = it.title || (it.type === "image" ? "صورة" : "بدون عنوان");
+      t.textContent = it.title || (it.type === "note" ? "بدون عنوان" : (it.type === "video" ? "فيديو" : "صورة"));
       var d = document.createElement("div");
       d.className = "d";
-      var prev = it.type === "image" ? "صورة محفوظة" : String(it.body || "").replace(/\s+/g," ").slice(0,70);
-      d.textContent = (prev || "فاضي") + " · " + fmtDate(it.updated || it.created || Date.now());
+      var prev;
+      if (it.type === "note") prev = String(it.body || "").replace(/\s+/g, " ").slice(0, 70) || "فاضي";
+      else if (it.type === "video") prev = "فيديو · " + fmtDur(it.dur) + " · " + fmtSize(it.size);
+      else prev = "صورة · " + fmtSize(it.size);
+      d.textContent = prev + " · " + fmtDate(it.updated || it.created);
       meta.appendChild(t);
       meta.appendChild(d);
 
@@ -578,90 +930,57 @@
     });
   }
 
-  /* ---------- المساحة والنسخ الاحتياطي ---------- */
-  var QUOTA_CHARS = 2500000; /* ≈ 5MB في المتصفح */
-  function usedChars(){
-    try {
-      return ((localStorage.getItem(LS_META) || "").length + (localStorage.getItem(LS_DATA) || "").length);
-    } catch(e){ return 0; }
-  }
   function updateStorage(){
-    var used = usedChars();
-    var pct = Math.min(100, Math.round(used / QUOTA_CHARS * 100));
-    var kb = Math.round(used * 2 / 1024);
-    $("storage-txt").textContent = "المساحة المستخدمة: " + kb + " ك.ب";
-    $("storage-pct").textContent = pct + "%";
-    $("storage-fill").style.width = Math.max(1, pct) + "%";
-  }
-
-  function exportBackup(){
-    var metaRaw = localStorage.getItem(LS_META);
-    if (!metaRaw){ toast("مفيش خزنة تتصدر"); return; }
-    var dataRaw = localStorage.getItem(LS_DATA);
-    var payload = {
-      app: "khazna", v: 1, exported: Date.now(),
-      meta: JSON.parse(metaRaw),
-      data: dataRaw ? JSON.parse(dataRaw) : null
-    };
-    var blob = new Blob([JSON.stringify(payload)], {type: "application/json"});
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement("a");
-    a.href = url;
-    a.download = "khazna-backup-" + new Date().toISOString().slice(0, 10) + ".json";
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
-    toast("النسخة الاحتياطية اتنزلت (مشفرة)");
-    resetIdle();
-  }
-
-  function importBackup(file){
-    if (!file) return;
-    var fr = new FileReader();
-    fr.onload = function(){
-      var p;
-      try { p = JSON.parse(String(fr.result)); } catch(e){ toast("الملف ده مش نسخة خزنة"); return; }
-      if (!p || p.app !== "khazna" || !p.meta || !p.meta.salt || !p.meta.hash){ toast("الملف ده مش نسخة خزنة"); return; }
-      if (!confirm("النسخة دي هتستبدل الخزنة اللي على الجهاز (بالباسورد بتاعها). متأكد؟")) return;
-      localStorage.setItem(LS_META, JSON.stringify(p.meta));
-      if (p.data) localStorage.setItem(LS_DATA, JSON.stringify(p.data));
-      else localStorage.removeItem(LS_DATA);
-      state.meta = p.meta;
-      state.key = null;
-      state.items = [];
-      clearTimeout(state.idleTimer);
-      $("lock-pw").value = "";
-      $("lock-err").textContent = "";
-      show("lock");
-      toast("النسخة رجعت، افتحها بباسوردها");
-    };
-    fr.readAsText(file);
+    var used = 0;
+    state.items.forEach(function(it){ used += (it.size || 0); });
+    function paint(u, q){
+      var txt = "المساحة المستخدمة: " + fmtSize(u);
+      if (q) txt += " من " + fmtSize(q);
+      var pct = q ? Math.min(100, Math.round(u / q * 100)) : 0;
+      ["storage-txt","storage-txt2"].forEach(function(id){ if ($(id)) $(id).textContent = txt; });
+      ["storage-pct","storage-pct2"].forEach(function(id){ if ($(id)) $(id).textContent = q ? pct + "%" : ""; });
+      ["storage-fill","storage-fill2"].forEach(function(id){ if ($(id)) $(id).style.width = Math.max(1, pct) + "%"; });
+    }
+    if (navigator.storage && navigator.storage.estimate){
+      navigator.storage.estimate().then(function(e){ paint(e.usage || used, e.quota || 0); })
+        .catch(function(){ paint(used, 0); });
+    } else {
+      paint(used, 0);
+    }
   }
 
   function getItem(id){
-    for (var i=0;i<state.items.length;i++) if (state.items[i].id === id) return state.items[i];
+    for (var i = 0; i < state.items.length; i++) if (state.items[i].id === id) return state.items[i];
     return null;
   }
 
-  /* ---------- نوافذ ---------- */
+  /* ================= نوافذ ================= */
   function openSheet(id){ $(id).classList.add("open"); }
   function closeSheet(id){ $(id).classList.remove("open"); }
 
   function openEditor(mode, item){
     state.editingId = item ? item.id : null;
     state.pendingImage = null;
+    state.pendingVideo = null;
     $("editor-err").textContent = "";
-    var isImg = item && item.type === "image";
-    $("editor-title").textContent = item ? "تعديل" : (mode === "image" ? "صورة جديدة" : "ملاحظة جديدة");
+    var isImg = !!(item && item.type === "image");
+    var isVid = !!(item && item.type === "video");
+    var m = item ? item.type : mode;
+    $("editor-title").textContent = item ? "تعديل" : (m === "image" ? "صورة جديدة" : (m === "video" ? "فيديو جديد" : "ملاحظة جديدة"));
     $("editor-name").value = item ? (item.title || "") : "";
-    $("editor-body").value = item && item.type === "note" ? (item.body || "") : "";
-    $("editor-body-wrap").style.display = (mode === "note" || (item && item.type === "note")) ? "flex" : "none";
-    $("editor-img-wrap").style.display = (isImg || mode === "image") ? "block" : "none";
-    if (isImg) { $("editor-img").src = item.img; state.pendingImage = item.img; }
+    $("editor-body").value = (item && item.type === "note") ? (item.body || "") : "";
+    $("editor-body-wrap").style.display = (m === "note") ? "flex" : "none";
+    $("editor-img-wrap").style.display = (m === "image") ? "block" : "none";
+    $("editor-media-wrap").style.display = (m === "video") ? "block" : "none";
+    if (isImg && item.thumb){ $("editor-img").src = item.thumb; }
     else { $("editor-img").removeAttribute("src"); }
+    if (isVid){
+      $("editor-media-note").textContent = "مدة الفيديو: " + fmtDur(item.dur) + " · الحجم: " + fmtSize(item.size);
+    } else if (m === "video" && state.pendingVideo){
+      $("editor-media-note").textContent = "مدة الفيديو: " + fmtDur(state.pendingVideo.dur) + " · الحجم: " + fmtSize(state.pendingVideo.size);
+    }
     openSheet("editor");
-    if (mode === "note" || (item && item.type === "note")) setTimeout(function(){ $("editor-body").focus(); }, 200);
+    if (m === "note") setTimeout(function(){ $("editor-body").focus(); }, 200);
   }
 
   function saveEditor(){
@@ -669,62 +988,243 @@
     var body = $("editor-body").value;
     var err = $("editor-err");
     err.textContent = "";
+    if (state.busy) return;
 
     if (state.editingId){
       var it = getItem(state.editingId);
-      if (!it) { closeSheet("editor"); return; }
+      if (!it){ closeSheet("editor"); return; }
       if (it.type === "note"){
         if (!name && !body.trim()){ err.textContent = "اكتب حاجة الأول"; return; }
-        it.title = name; it.body = body;
+        state.busy = true;
+        saveNote(it.id, name, body, it.created).then(function(){
+          state.busy = false;
+          closeSheet("editor");
+          return loadVault();
+        }).then(function(){ renderList(); resetIdle(); toast("اتحفظت"); })
+          .catch(function(){ state.busy = false; err.textContent = "مش قادر أحفظ، جرب تاني"; });
       } else {
-        it.title = name;
-        if (state.pendingImage) it.img = state.pendingImage;
+        state.busy = true;
+        updateTitle(it.id, name).then(function(){
+          state.busy = false;
+          closeSheet("editor");
+          return loadVault();
+        }).then(function(){ renderList(); resetIdle(); toast("اتحفظت"); })
+          .catch(function(){ state.busy = false; err.textContent = "مش قادر أحفظ، جرب تاني"; });
       }
-      it.updated = Date.now();
-    } else {
-      if ($("editor-img-wrap").style.display !== "none"){
-        if (!state.pendingImage){ err.textContent = "اختار صورة الأول"; return; }
-        state.items.push({id:uid(), type:"image", title:name || "صورة", body:"", img:state.pendingImage, created:Date.now(), updated:Date.now()});
-      } else {
-        if (!name && !body.trim()){ err.textContent = "اكتب حاجة الأول"; return; }
-        state.items.push({id:uid(), type:"note", title:name || "بدون عنوان", body:body, created:Date.now(), updated:Date.now()});
-      }
+      return;
     }
-    saveItems().then(function(){
+
+    if (state.pendingVideo){
+      var vp = state.pendingVideo;
+      state.busy = true;
+      $("editor-save").disabled = true;
+      saveVideo(vp.file, name || "فيديو", vp).then(function(){
+        state.busy = false;
+        $("editor-save").disabled = false;
+        state.pendingVideo = null;
+        closeSheet("editor");
+        return loadVault();
+      }).then(function(){ renderList(); resetIdle(); hideToast(); toast("الفيديو اتحفظ مشفر"); })
+        .catch(function(e){
+          state.busy = false;
+          $("editor-save").disabled = false;
+          hideToast();
+          err.textContent = (e && e.message === "quota") ? "المساحة مش كفاية للفيديو ده" : "مش قادر أحفظ الفيديو، جرب تاني";
+        });
+      return;
+    }
+
+    if (state.pendingImage){
+      var img = state.pendingImage;
+      state.busy = true;
+      $("editor-save").disabled = true;
+      saveImage(img, name || "صورة").then(function(){
+        state.busy = false;
+        $("editor-save").disabled = false;
+        state.pendingImage = null;
+        closeSheet("editor");
+        return loadVault();
+      }).then(function(){ renderList(); resetIdle(); toast("اتحفظت"); })
+        .catch(function(){ state.busy = false; $("editor-save").disabled = false; err.textContent = "مش قادر أحفظ، جرب تاني"; });
+      return;
+    }
+
+    if (!name && !body.trim()){ err.textContent = "اكتب حاجة الأول"; return; }
+    state.busy = true;
+    saveNote(uid(), name, body, Date.now()).then(function(){
+      state.busy = false;
       closeSheet("editor");
-      renderList();
-      resetIdle();
-      toast("اتحفظت");
+      return loadVault();
+    }).then(function(){ renderList(); resetIdle(); toast("اتحفظت"); })
+      .catch(function(){ state.busy = false; err.textContent = "مش قادر أحفظ، جرب تاني"; });
+  }
+
+  /* ================= حفظ ================= */
+  function saveNote(id, title, body, created){
+    var vid = state.vault.id;
+    return encText(body || "").then(function(e){
+      return idbPut(ST_ITEMS, {
+        key: itemKey(vid, id), vaultId: vid, id: id, type: "note",
+        title: title || "بدون عنوان", created: created || Date.now(), updated: Date.now(),
+        size: enc.encode(body || "").length, iv: e.iv, data: e.data
+      });
     });
   }
 
-  function uid(){
-    return "i" + Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+  function saveImage(dataUrl, title){
+    var vid = state.vault.id, id = uid();
+    return dataUrlBytes(dataUrl).then(function(bytes){
+      return Promise.all([encBytes(bytes), makeThumb(dataUrl, 320).catch(function(){ return null; })]).then(function(res){
+        var de = res[0], thumb = res[1];
+        var tp = thumb ? dataUrlBytes(thumb).then(function(tb){ return encBytes(tb); }) : Promise.resolve(null);
+        return tp.then(function(te){
+          return idbPut(ST_ITEMS, {
+            key: itemKey(vid, id), vaultId: vid, id: id, type: "image",
+            title: title || "صورة", created: Date.now(), updated: Date.now(),
+            size: bytes.length, mime: "image/jpeg", iv: de.iv, data: de.data,
+            thumbIv: te ? te.iv : null, thumbData: te ? te.data : null, thumbMime: "image/jpeg"
+          });
+        });
+      });
+    });
+  }
+
+  function saveVideo(file, title, meta){
+    var vid = state.vault.id, id = uid();
+    var total = file.size;
+    var count = Math.ceil(total / CHUNK);
+    var i = 0;
+    var thumbP = meta && meta.thumb
+      ? dataUrlBytes(meta.thumb).then(function(tb){ return encBytes(tb); })
+      : Promise.resolve(null);
+
+    function nextChunk(){
+      if (i >= count) return Promise.resolve();
+      var start = i * CHUNK, end = Math.min(total, start + CHUNK);
+      return file.slice(start, end).arrayBuffer().then(function(buf){
+        return encBytes(new Uint8Array(buf));
+      }).then(function(e){
+        return idbPut(ST_CHUNKS, {key: chunkKey(vid, id, i), vaultId: vid, itemId: id, i: i, iv: e.iv, data: e.data});
+      }).then(function(){
+        i++;
+        toast("بشفّر الفيديو... " + Math.round(i / count * 100) + "%", true);
+        return nextChunk();
+      });
+    }
+
+    return thumbP.then(function(te){
+      return nextChunk().then(function(){
+        return idbPut(ST_ITEMS, {
+          key: itemKey(vid, id), vaultId: vid, id: id, type: "video",
+          title: title || "فيديو", created: Date.now(), updated: Date.now(),
+          size: total, mime: file.type || "video/mp4", dur: (meta && meta.dur) || 0, chunks: count,
+          thumbIv: te ? te.iv : null, thumbData: te ? te.data : null, thumbMime: "image/jpeg"
+        });
+      });
+    }).catch(function(err){
+      var jobs = [idbDel(ST_ITEMS, itemKey(vid, id))];
+      for (var k = 0; k < i; k++) jobs.push(idbDel(ST_CHUNKS, chunkKey(vid, id, k)));
+      return Promise.all(jobs).then(function(){
+        if (err && (err.name === "QuotaExceededError" || err.code === 22)) throw new Error("quota");
+        throw err;
+      });
+    });
+  }
+
+  function updateTitle(id, title){
+    var vid = state.vault.id;
+    return idbGet(ST_ITEMS, itemKey(vid, id)).then(function(r){
+      if (!r) return;
+      r.title = title || r.title;
+      r.updated = Date.now();
+      return idbPut(ST_ITEMS, r);
+    });
+  }
+
+  /* ================= عرض الحاجة ================= */
+  function releaseMedia(){
+    var v = $("viewer-video");
+    try { v.pause(); } catch(e){}
+    v.removeAttribute("src");
+    try { v.load(); } catch(e){}
+    if (state.openUrl){
+      try { URL.revokeObjectURL(state.openUrl); } catch(e){}
+      state.openUrl = null;
+    }
+    $("viewer-img").removeAttribute("src");
   }
 
   function openViewer(id){
     var it = getItem(id);
     if (!it) return;
+    releaseMedia();
     state.openItemId = id;
-    $("viewer-title").textContent = it.title || (it.type === "image" ? "صورة" : "بدون عنوان");
+    $("viewer-title").textContent = it.title || (it.type === "note" ? "بدون عنوان" : (it.type === "video" ? "فيديو" : "صورة"));
     var bodyEl = $("viewer-body");
     var imgEl = $("viewer-img");
-    if (it.type === "image"){
-      bodyEl.style.display = "none";
-      imgEl.style.display = "block";
-      imgEl.src = it.img;
-    } else {
-      imgEl.style.display = "none";
-      imgEl.removeAttribute("src");
+    var vidEl = $("viewer-video");
+    bodyEl.style.display = "none";
+    imgEl.style.display = "none";
+    vidEl.style.display = "none";
+
+    if (it.type === "note"){
       bodyEl.style.display = "block";
       bodyEl.textContent = it.body || "";
     }
-    $("viewer-date").textContent = "آخر تحديث: " + fmtDate(it.updated || it.created || Date.now());
+    $("viewer-date").textContent = "آخر تحديث: " + fmtDate(it.updated || it.created) +
+      (it.size ? " · " + fmtSize(it.size) : "") + (it.type === "video" ? " · " + fmtDur(it.dur) : "");
     openSheet("viewer");
     resetIdle();
+
+    if (it.type === "image" || it.type === "video"){
+      toast(it.type === "video" ? "بفتح الفيديو..." : "بفتح الصورة...", true);
+      openMedia(it).then(function(url){
+        hideToast();
+        state.openUrl = url;
+        if (it.type === "image"){
+          imgEl.src = url;
+          imgEl.style.display = "block";
+        } else {
+          vidEl.src = url;
+          vidEl.style.display = "block";
+        }
+      }).catch(function(){
+        hideToast();
+        toast("مش قادر أفتح الملف ده");
+      });
+    }
   }
 
-  /* ---------- صور ---------- */
+  function openMedia(it){
+    var vid = state.vault.id;
+    return idbGet(ST_ITEMS, itemKey(vid, it.id)).then(function(rec){
+      if (!rec) throw new Error("missing");
+      if (it.type === "image"){
+        return decBytes(rec.iv, rec.data).then(function(bytes){
+          return URL.createObjectURL(new Blob([bytes], {type: rec.mime || "image/jpeg"}));
+        });
+      }
+      var parts = [], i = 0, n = rec.chunks || 0;
+      function step(){
+        if (i >= n) return Promise.resolve();
+        var idx = i;
+        return idbGet(ST_CHUNKS, chunkKey(vid, it.id, idx)).then(function(c){
+          if (!c) throw new Error("chunk");
+          return decBytes(c.iv, c.data);
+        }).then(function(u){
+          parts.push(u);
+          i++;
+          if (i % 8 === 0 || i === n) toast("بفتح الفيديو... " + Math.round(i / n * 100) + "%", true);
+          return step();
+        });
+      }
+      return step().then(function(){
+        return URL.createObjectURL(new Blob(parts, {type: rec.mime || "video/mp4"}));
+      });
+    });
+  }
+
+  /* ================= معالجة الملفات ================= */
   function compressImage(file){
     return new Promise(function(resolve, reject){
       if (!file) return reject(new Error("nofile"));
@@ -733,15 +1233,14 @@
       img.onload = function(){
         try {
           var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
-          var max = 1280;
+          var max = 1600;
           var scale = Math.min(1, max / Math.max(w, h));
           var cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
           var c = document.createElement("canvas");
           c.width = cw; c.height = ch;
-          var ctx = c.getContext("2d");
-          ctx.drawImage(img, 0, 0, cw, ch);
+          c.getContext("2d").drawImage(img, 0, 0, cw, ch);
           URL.revokeObjectURL(url);
-          resolve(c.toDataURL("image/jpeg", 0.72));
+          resolve(c.toDataURL("image/jpeg", 0.75));
         } catch(e){ URL.revokeObjectURL(url); reject(e); }
       };
       img.onerror = function(){
@@ -759,7 +1258,277 @@
     });
   }
 
-  /* ---------- أحداث ---------- */
+  function makeThumb(dataUrl, max){
+    return new Promise(function(resolve, reject){
+      var img = new Image();
+      img.onload = function(){
+        try {
+          var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+          var scale = Math.min(1, (max || 320) / Math.max(w, h));
+          var cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
+          var c = document.createElement("canvas");
+          c.width = cw; c.height = ch;
+          c.getContext("2d").drawImage(img, 0, 0, cw, ch);
+          resolve(c.toDataURL("image/jpeg", 0.7));
+        } catch(e){ reject(e); }
+      };
+      img.onerror = function(){ reject(new Error("thumb")); };
+      img.src = dataUrl;
+    });
+  }
+
+  function videoMeta(file){
+    return new Promise(function(resolve){
+      var url = URL.createObjectURL(file);
+      var v = document.createElement("video");
+      var done = false;
+      v.preload = "auto";
+      v.muted = true;
+      v.playsInline = true;
+      v.setAttribute("playsinline", "");
+      function finish(thumb, dur){
+        if (done) return;
+        done = true;
+        try { URL.revokeObjectURL(url); } catch(e){}
+        resolve({thumb: thumb || null, dur: dur || 0});
+      }
+      function capture(){
+        try {
+          var w = v.videoWidth || 320, h = v.videoHeight || 240;
+          var scale = Math.min(1, 320 / Math.max(w, h));
+          var c = document.createElement("canvas");
+          c.width = Math.max(1, Math.round(w * scale));
+          c.height = Math.max(1, Math.round(h * scale));
+          c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
+          finish(c.toDataURL("image/jpeg", 0.7), v.duration);
+        } catch(e){ finish(null, v.duration); }
+      }
+      v.onloadeddata = function(){
+        try { v.currentTime = Math.min(1, (v.duration || 2) / 3); } catch(e){}
+        setTimeout(capture, 700);
+      };
+      v.onseeked = capture;
+      v.onerror = function(){ finish(null, 0); };
+      setTimeout(function(){ finish(null, 0); }, 8000);
+      v.src = url;
+    });
+  }
+
+  /* ================= المساحة التانية ================= */
+  function renderSettings(){
+    var box = $("set-spaces");
+    box.innerHTML = "";
+    var n = state.meta ? state.meta.vaults.length : 1;
+    if (n < 2){
+      var b = document.createElement("button");
+      b.className = "btn-ghost";
+      b.textContent = "إضافة مساحة تانية";
+      b.addEventListener("click", function(){
+        $("sv-err").textContent = "";
+        $("sv-pw").value = "";
+        $("sv-pw2").value = "";
+        openSheet("second");
+      });
+      box.appendChild(b);
+      var h = document.createElement("p");
+      h.className = "hint";
+      h.textContent = "المساحة التانية بتتفتح من نفس شاشة القفل بباسورد مختلف. مفيش زرار ليها — الباسورد نفسه هو اللي يفتحها.";
+      box.appendChild(h);
+    } else {
+      var st = document.createElement("p");
+      st.className = "hint";
+      st.textContent = "المساحة التانية مفعّلة. افتحها من شاشة القفل بباسوردها.";
+      box.appendChild(st);
+      var d = document.createElement("button");
+      d.className = "btn-danger";
+      d.textContent = "مسح المساحة التانية";
+      d.addEventListener("click", removeSecondVault);
+      box.appendChild(d);
+    }
+  }
+
+  function ensureProbe(v){
+    if (v.probe) return Promise.resolve(v.probe);
+    if (!state.key) return Promise.resolve("");
+    return makeProbe(state.key).then(function(p){ v.probe = p; saveMeta(); return p; });
+  }
+
+  function createSecondVault(){
+    var pw = $("sv-pw").value;
+    var pw2 = $("sv-pw2").value;
+    var err = $("sv-err");
+    var btn = $("sv-create");
+    err.textContent = "";
+    if (!pw || pw.length < 4){ err.textContent = "الباسورد لازم 4 حروف أو أرقام على الأقل"; return; }
+    if (pw !== pw2){ err.textContent = "الباسوردين مش زي بعض"; return; }
+    if (state.meta.vaults.length >= 2){ err.textContent = "فيه مساحة تانية بالفعل"; return; }
+
+    btn.disabled = true;
+    btn.innerHTML = 'بجهز المساحة<span class="spin"></span>';
+    var salt = crypto.getRandomValues(new Uint8Array(16));
+    var saltB64 = b64(salt);
+
+    Promise.all([
+      sha256Hex(saltB64 + "|" + pw),
+      deriveKey(pw, salt, ITER_NEW).then(function(k){ return makeProbe(k); }),
+      ensureProbe(state.vault)
+    ]).then(function(res){
+      var hash = res[0], probe = res[1], curProbe = res[2];
+      var taken = state.meta.vaults.some(function(v){ return v.probe && v.probe === probe; });
+      if (taken || (curProbe && curProbe === probe)){
+        btn.disabled = false;
+        btn.textContent = "إنشاء المساحة";
+        err.textContent = "الباسورد ده مستخدم بالفعل. اختار باسورد مختلف، وإلا المساحتين هيتفتحوا بنفس الباسورد.";
+        return;
+      }
+      var nv = {id: uid(), salt: saltB64, hash: hash, iter: ITER_NEW, created: Date.now(), probe: probe, migrated: true};
+      state.meta.vaults.push(nv);
+      shuffle(state.meta.vaults);
+      saveMeta();
+      btn.disabled = false;
+      btn.textContent = "إنشاء المساحة";
+      $("sv-pw").value = "";
+      $("sv-pw2").value = "";
+      closeSheet("second");
+      renderSettings();
+      toast("المساحة التانية جاهزة — افتحها بباسوردها من شاشة القفل");
+    }).catch(function(){
+      btn.disabled = false;
+      btn.textContent = "إنشاء المساحة";
+      err.textContent = "حصلت مشكلة، جرب تاني";
+    });
+  }
+
+  function removeSecondVault(){
+    var others = state.meta.vaults.filter(function(v){ return v.id !== state.vault.id; });
+    if (!others.length){ toast("مفيش مساحة تانية"); return; }
+    var pw = prompt("اكتب باسورد المساحة التانية للتأكيد:");
+    if (!pw) return;
+    var found = null;
+    Promise.all(others.map(function(v){
+      return sha256Hex(v.salt + "|" + pw).then(function(h){ return h === v.hash ? v : null; }).catch(function(){ return null; });
+    })).then(function(m){
+      for (var i = 0; i < m.length; i++){ if (m[i]) { found = m[i]; break; } }
+      if (!found){ toast("الباسورد مش مظبوط"); return; }
+      if (!confirm("هتمسح المساحة التانية وكل اللي جواها نهائي. متأكد؟")) return;
+      return idbDelVault(found.id).then(function(){
+        state.meta.vaults = state.meta.vaults.filter(function(v){ return v.id !== found.id; });
+        saveMeta();
+        renderSettings();
+        toast("المساحة التانية اتمسحت");
+      });
+    }).catch(function(){ toast("حصلت مشكلة، جرب تاني"); });
+  }
+
+  /* ================= نسخة احتياطية ================= */
+  function recToJSON(r){
+    return {
+      key: r.key || null, id: r.id || null, itemId: r.itemId || null,
+      i: (typeof r.i === "number" ? r.i : null),
+      type: r.type || null, title: r.title || null, created: r.created || null, updated: r.updated || null,
+      size: r.size || 0, mime: r.mime || null, dur: r.dur || 0, chunks: r.chunks || 0,
+      iv: r.iv ? b64(r.iv) : null, data: r.data ? b64(r.data) : null,
+      thumbIv: r.thumbIv ? b64(r.thumbIv) : null, thumbData: r.thumbData ? b64(r.thumbData) : null,
+      thumbMime: r.thumbMime || null
+    };
+  }
+  function recFromJSON(o, vaultId){
+    var r = {
+      vaultId: vaultId, id: o.id || null,
+      type: o.type || null, title: o.title || null, created: o.created || null, updated: o.updated || null,
+      size: o.size || 0, mime: o.mime || null, dur: o.dur || 0, chunks: o.chunks || 0,
+      iv: o.iv ? unb64(o.iv) : null, data: o.data ? unb64(o.data) : null,
+      thumbIv: o.thumbIv ? unb64(o.thumbIv) : null, thumbData: o.thumbData ? unb64(o.thumbData) : null,
+      thumbMime: o.thumbMime || null
+    };
+    if (o.itemId != null){
+      r.itemId = o.itemId;
+      r.i = o.i;
+      r.key = chunkKey(vaultId, o.itemId, o.i);
+    } else {
+      r.key = itemKey(vaultId, o.id);
+    }
+    return r;
+  }
+
+  function exportBackup(){
+    if (!state.vault){ toast("مفيش خزنة تتصدر"); return; }
+    var vid = state.vault.id;
+    toast("بجهز النسخة...", true);
+    Promise.all([idbAll(ST_ITEMS, vid), idbAll(ST_CHUNKS, vid)]).then(function(res){
+      var payload = {
+        app: "khazna", v: 2, exported: Date.now(),
+        vault: {
+          id: state.vault.id, salt: state.vault.salt, hash: state.vault.hash,
+          iter: state.vault.iter || ITER_LEGACY, created: state.vault.created,
+          probe: state.vault.probe || null
+        },
+        items: (res[0] || []).map(recToJSON),
+        chunks: (res[1] || []).map(recToJSON)
+      };
+      var blob = new Blob([JSON.stringify(payload)], {type: "application/json"});
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "yoai-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 5000);
+      hideToast();
+      toast("النسخة الاحتياطية اتنزلت (مشفرة)");
+      resetIdle();
+    }).catch(function(){ hideToast(); toast("مش قادر أعمل النسخة"); });
+  }
+
+  function importBackup(file){
+    if (!file) return;
+    var fr = new FileReader();
+    fr.onload = function(){
+      var p;
+      try { p = JSON.parse(String(fr.result)); } catch(e){ toast("الملف ده مش نسخة خزنة"); return; }
+      if (!p || p.app !== "khazna"){ toast("الملف ده مش نسخة خزنة"); return; }
+
+      if (p.v === 1 && p.meta && p.meta.salt && p.meta.hash){
+        if (!confirm("النسخة دي هتتضاف كخزنة على الجهاز وتتفتح بباسوردها. متأكد؟")) return;
+        var vm = {id: uid(), salt: p.meta.salt, hash: p.meta.hash, iter: ITER_LEGACY, created: p.meta.created || Date.now(), migrated: false};
+        try {
+          if (p.data) localStorage.setItem(LS_OLD_DATA, JSON.stringify(p.data));
+        } catch(e){}
+        state.meta.vaults.push(vm);
+        saveMeta();
+        lockNow(true);
+        toast("النسخة رجعت، افتحها بباسوردها");
+        return;
+      }
+
+      if (p.v === 2 && p.vault && p.vault.salt && p.vault.hash){
+        if (!confirm("النسخة دي هتتضاف كمساحة على الجهاز وتتفتح بباسوردها. متأكد؟")) return;
+        var nv = {
+          id: uid(), salt: p.vault.salt, hash: p.vault.hash,
+          iter: p.vault.iter || ITER_NEW, created: p.vault.created || Date.now(),
+          probe: p.vault.probe || null, migrated: true
+        };
+        var jobs = (p.items || []).map(function(o){ return idbPut(ST_ITEMS, recFromJSON(o, nv.id)); })
+          .concat((p.chunks || []).map(function(o){ return idbPut(ST_CHUNKS, recFromJSON(o, nv.id)); }));
+        toast("بسترجع النسخة...", true);
+        Promise.all(jobs).then(function(){
+          state.meta.vaults.push(nv);
+          shuffle(state.meta.vaults);
+          saveMeta();
+          hideToast();
+          lockNow(true);
+          toast("النسخة رجعت، افتحها بباسوردها");
+        }).catch(function(){ hideToast(); toast("مش قادر أستورد النسخة"); });
+        return;
+      }
+
+      toast("الملف ده مش نسخة خزنة");
+    };
+    fr.readAsText(file);
+  }
+
+  /* ================= أحداث ================= */
   $("setup-btn").addEventListener("click", setupVault);
   $("setup-pw2").addEventListener("keydown", function(e){ if (e.key === "Enter") setupVault(); });
   $("lock-btn").addEventListener("click", tryUnlock);
@@ -770,15 +1539,27 @@
     if (!ok) return;
     var ok2 = confirm("آخر تأكيد: مسح كل حاجة وإعادة ضبط الخزنة؟");
     if (!ok2) return;
-    localStorage.removeItem(LS_DATA);
-    localStorage.removeItem(LS_META);
-    state.key = null; state.items = []; state.meta = null;
-    $("setup-pw").value = ""; $("setup-pw2").value = "";
-    show("setup");
-    toast("الخزنة اتمسحت، ابدأ من جديد");
+    var vaults = state.meta ? state.meta.vaults.slice() : [];
+    Promise.all(vaults.map(function(v){ return idbDelVault(v.id); })).then(function(){
+      try { localStorage.removeItem(LS_META); } catch(e){}
+      try { localStorage.removeItem(LS_OLD_META); } catch(e){}
+      try { localStorage.removeItem(LS_OLD_DATA); } catch(e){}
+      state.key = null; state.items = []; state.meta = null; state.vault = null;
+      $("setup-pw").value = "";
+      $("setup-pw2").value = "";
+      show("setup");
+      toast("الخزنة اتمسحت، ابدأ من جديد");
+    });
   });
 
   $("lock-now").addEventListener("click", function(){ lockNow(); });
+  $("settings-btn").addEventListener("click", function(){ renderSettings(); updateStorage(); openSheet("settings"); });
+  $("settings-close").addEventListener("click", function(){ closeSheet("settings"); resetIdle(); });
+  $("second-close").addEventListener("click", function(){ closeSheet("second"); resetIdle(); });
+  $("sv-cancel").addEventListener("click", function(){ closeSheet("second"); resetIdle(); });
+  $("sv-create").addEventListener("click", createSecondVault);
+  $("sv-pw2").addEventListener("keydown", function(e){ if (e.key === "Enter") createSecondVault(); });
+
   $("export-btn").addEventListener("click", exportBackup);
   $("import-btn").addEventListener("click", function(){ $("backup-input").click(); });
   $("setup-import").addEventListener("click", function(){ $("backup-input").click(); });
@@ -787,20 +1568,48 @@
     ev.target.value = "";
     importBackup(f);
   });
+
   $("add-note").addEventListener("click", function(){ openEditor("note"); });
   $("add-image").addEventListener("click", function(){ $("file-input").click(); });
+  $("add-video").addEventListener("click", function(){ $("video-input").click(); });
 
   $("file-input").addEventListener("change", function(ev){
     var f = ev.target.files && ev.target.files[0];
     ev.target.value = "";
     if (!f) return;
-    toast("بجهز الصورة...");
+    toast("بجهز الصورة...", true);
     compressImage(f).then(function(dataUrl){
+      hideToast();
       openEditor("image");
       state.pendingImage = dataUrl;
       $("editor-img").src = dataUrl;
     }).catch(function(){
+      hideToast();
       toast("الصورة دي مش بتتقرأ، جرب صورة تانية");
+    });
+  });
+
+  $("video-input").addEventListener("change", function(ev){
+    var f = ev.target.files && ev.target.files[0];
+    ev.target.value = "";
+    if (!f) return;
+    if (f.size > MAX_VIDEO){
+      toast("الفيديو كبير (" + fmtSize(f.size) + "). أقصى حد للمقطع " + fmtSize(MAX_VIDEO));
+      return;
+    }
+    toast("بجهز الفيديو...", true);
+    videoMeta(f).then(function(meta){
+      hideToast();
+      openEditor("video");
+      state.pendingVideo = {file: f, thumb: meta.thumb, dur: meta.dur, size: f.size};
+      $("editor-media-note").textContent = "مدة الفيديو: " + fmtDur(meta.dur) + " · الحجم: " + fmtSize(f.size);
+      if (meta.thumb){
+        $("editor-img-wrap").style.display = "block";
+        $("editor-img").src = meta.thumb;
+      }
+    }).catch(function(){
+      hideToast();
+      toast("مش قادر أقرا الفيديو ده، جرب مقطع تاني");
     });
   });
 
@@ -808,31 +1617,44 @@
   $("editor-cancel").addEventListener("click", function(){ closeSheet("editor"); resetIdle(); });
   $("editor-save").addEventListener("click", saveEditor);
 
-  $("viewer-close").addEventListener("click", function(){ closeSheet("viewer"); resetIdle(); });
+  $("viewer-close").addEventListener("click", function(){ releaseMedia(); closeSheet("viewer"); resetIdle(); });
   $("viewer-edit").addEventListener("click", function(){
     var it = getItem(state.openItemId);
     if (!it) return;
+    releaseMedia();
     closeSheet("viewer");
     openEditor(it.type, it);
   });
   $("viewer-del").addEventListener("click", function(){
     var it = getItem(state.openItemId);
     if (!it) return;
-    if (!confirm("تمسح \"" + (it.title || "الحاجة دي") + "\"؟ مش هترجع.")) return;
-    state.items = state.items.filter(function(x){ return x.id !== it.id; });
-    saveItems().then(function(){
+    if (!confirm('تمسح "' + (it.title || "الحاجة دي") + '"؟ مش هترجع.')) return;
+    var vid = state.vault.id;
+    releaseMedia();
+    var jobs = [idbDel(ST_ITEMS, itemKey(vid, it.id))];
+    for (var i = 0; i < (it.chunks || 0); i++) jobs.push(idbDel(ST_CHUNKS, chunkKey(vid, it.id, i)));
+    Promise.all(jobs).then(function(){
       closeSheet("viewer");
+      return loadVault();
+    }).then(function(){
       renderList();
       resetIdle();
       toast("اتمسحت");
-    });
+    }).catch(function(){ toast("مش قادر أمسح، جرب تاني"); });
   });
 
   document.addEventListener("keydown", function(e){
-    if (e.key === "Escape"){ closeSheet("editor"); closeSheet("viewer"); resetIdle(); }
+    if (e.key === "Escape"){
+      releaseMedia();
+      closeSheet("editor");
+      closeSheet("viewer");
+      closeSheet("settings");
+      closeSheet("second");
+      resetIdle();
+    }
   });
 
-  /* ---------- بدء ---------- */
+  /* ================= بدء ================= */
   boot();
 })();
 </script>
@@ -846,4 +1668,3 @@ if ("serviceWorker" in navigator) {
 </script>
 </body>
 </html>
-

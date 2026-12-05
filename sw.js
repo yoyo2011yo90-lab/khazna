@@ -1,5 +1,5 @@
-/* خباثة - service worker (app shell only, no user data cached) */
-var CACHE = "khabasa-shell-v1";
+/* YO AI - service worker (app shell only, no user data cached) */
+var CACHE = "yoai-shell-v3";
 var SHELL = [
   "./",
   "./index.html",

@@ -1,5 +1,5 @@
 /* YO AI - service worker (app shell only, no user data cached) */
-var CACHE = "yoai-shell-v4";
+var CACHE = "yoai-shell-v5";
 var SHELL = [
   "./",
   "./index.html",

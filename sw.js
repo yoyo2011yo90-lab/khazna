@@ -1,9 +1,10 @@
 /* YO AI - service worker (app shell only, no user data cached) */
-var CACHE = "yoai-shell-v3";
+var CACHE = "yoai-shell-v4";
 var SHELL = [
   "./",
   "./index.html",
   "./manifest.json",
+  "./icon.svg",
   "./icon-192.png",
   "./icon-512.png",
   "./icon-180.png",
